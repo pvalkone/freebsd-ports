@@ -2,7 +2,7 @@ PORTNAME=	scrutiny
 DISTVERSIONPREFIX=	v
 # Maintenance: after updating DISTVERSION, regenerate files/modules.txt
 # with 'go mod vendor' in a copy of the source.
-DISTVERSION=	1.80.2
+DISTVERSION=	1.80.6
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-collector
 
@@ -27,9 +27,9 @@ GH_TUPLE=	cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpug
 		go-gorm:gorm:v1.31.2:go_gorm_gorm/vendor/gorm.io/gorm \
 		go-viper:mapstructure:v2.5.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
-		golang:sys:v0.49.0:golang_sys/vendor/golang.org/x/sys \
-		golang:text:v0.43.0:golang_text/vendor/golang.org/x/text \
-		jaypipes:ghw:v0.26.0:jaypipes_ghw/vendor/github.com/jaypipes/ghw \
+		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \
+		golang:text:v0.44.0:golang_text/vendor/golang.org/x/text \
+		jaypipes:ghw:v0.27.0:jaypipes_ghw/vendor/github.com/jaypipes/ghw \
 		jaypipes:pcidb:v1.1.1:jaypipes_pcidb/vendor/github.com/jaypipes/pcidb \
 		jinzhu:inflection:v1.0.0:jinzhu_inflection/vendor/github.com/jinzhu/inflection \
 		jinzhu:now:v1.1.5:jinzhu_now/vendor/github.com/jinzhu/now \
@@ -43,7 +43,7 @@ GH_TUPLE=	cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpug
 		sirupsen:logrus:v1.10.2:sirupsen_logrus/vendor/github.com/sirupsen/logrus \
 		spf13:afero:v1.15.0:spf13_afero/vendor/github.com/spf13/afero \
 		spf13:cast:v1.10.0:spf13_cast/vendor/github.com/spf13/cast \
-		spf13:pflag:v1.0.10:spf13_pflag/vendor/github.com/spf13/pflag \
+		spf13:pflag:v1.1.0:spf13_pflag/vendor/github.com/spf13/pflag \
 		spf13:viper:v1.21.0:spf13_viper/vendor/github.com/spf13/viper \
 		subosito:gotenv:v1.6.0:subosito_gotenv/vendor/github.com/subosito/gotenv \
 		uber-go:automaxprocs:v1.6.0:uber_go_automaxprocs/vendor/go.uber.org/automaxprocs \
