@@ -1,0 +1,27 @@
+From 5d247da6f409f8d8e887dda725a191050b5ba21f Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 18:02:44 +0200
+Subject: Include the reason when the greeting fails
+
+errmsg was not set, so the bounce only said "unknown bounce reason".
+Include the reply from the server, as for the other SMTP commands.
+---
+ net.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net.c b/net.c
+index ad7bcb1..e8b79d3 100644
+--- a/net.c
++++ b/net.c
+@@ -593,6 +593,8 @@ deliver_to_host(struct qitem *it, struct mx_hostentry *host)
+ 	if (perform_server_greeting(fd, &features) != 0) {
+ 		syslog(LOG_ERR, "Could not perform server greeting at %s [%s]: %s",
+ 			host->host, host->addr, neterr);
++		snprintf(errmsg, sizeof(errmsg), "%s [%s] did not like our greeting:\n%s",
++			 host->host, host->addr, neterr);
+ 		return -1;
+ 	}
+ 
+-- 
+2.98.0
+

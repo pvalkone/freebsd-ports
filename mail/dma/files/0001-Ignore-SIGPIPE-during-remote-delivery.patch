@@ -1,0 +1,42 @@
+From d19179f510a38ad95fb875e1085bd3a8bf395735 Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 18:02:44 +0200
+Subject: Ignore SIGPIPE during remote delivery
+
+If the server has already closed the connection, writing to it can
+raise SIGPIPE and kill dma: sending QUIT, shutting down TLS, or any
+write mid-conversation after an early hangup. The mail stays queued,
+but the remaining hosts are not tried and nothing retries it until
+the next queue run.
+
+Ignore the signal, so that the write fails like on any other error.
+---
+ net.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/net.c b/net.c
+index 48a8770..6d477bc 100644
+--- a/net.c
++++ b/net.c
+@@ -696,10 +696,18 @@ int
+ deliver_remote(struct qitem *it)
+ {
+ 	struct mx_hostentry *hosts, *h;
++	struct sigaction act;
+ 	const char *host;
+ 	int port;
+ 	int error = 1, smarthost = 0;
+ 
++	/* A server closing the connection must not kill us */
++	act.sa_handler = SIG_IGN;
++	act.sa_flags = 0;
++	sigemptyset(&act.sa_mask);
++	if (sigaction(SIGPIPE, &act, NULL) != 0)
++		syslog(LOG_WARNING, "can not set signal handler: %m");
++
+ 	port = SMTP_PORT;
+ 
+ 	/* Smarthost support? */
+-- 
+2.98.0
+

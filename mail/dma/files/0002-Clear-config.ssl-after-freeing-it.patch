@@ -1,0 +1,28 @@
+From 0cfe2fb39c01a782769b333e0349489fa86a931b Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 18:02:44 +0200
+Subject: Clear config.ssl after freeing it
+
+close_connection() left a dangling pointer behind. With STARTTLS, if
+one host failed during or after the TLS handshake and a following
+host failed before reaching the handshake, the same SSL object was
+freed twice.
+---
+ net.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net.c b/net.c
+index 6d477bc..ad7bcb1 100644
+--- a/net.c
++++ b/net.c
+@@ -414,6 +414,7 @@ close_connection(int fd)
+ 		    ((config.features & NOSSL) == 0))
+ 			SSL_shutdown(config.ssl);
+ 		SSL_free(config.ssl);
++		config.ssl = NULL;
+ 	}
+ 
+ 	close(fd);
+-- 
+2.98.0
+

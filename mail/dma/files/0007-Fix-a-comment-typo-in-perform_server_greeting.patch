@@ -1,0 +1,26 @@
+From f8273061b68e5b15e3e644225314a4db677d3a64 Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Sat, 26 Dec 2026 11:28:34 +0200
+Subject: Fix a comment typo in perform_server_greeting()
+
+Correct "Terminte" to "Terminate".
+---
+ net.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net.c b/net.c
+index 399ffdd..895b361 100644
+--- a/net.c
++++ b/net.c
+@@ -490,7 +490,7 @@ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 		// we will skip.
+ 		p++;
+ 
+-		// Terminte the string (and remove the carriage-return character)
++		// Terminate the string (and remove the carriage-return character)
+ 		if (line > linebuffer)
+ 			line--;
+ 		*line = '\0';
+-- 
+2.98.0
+

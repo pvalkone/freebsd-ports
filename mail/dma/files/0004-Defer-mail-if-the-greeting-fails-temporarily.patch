@@ -1,0 +1,86 @@
+From 7d039cf0e19fca2daf3d543b125f719bf98e7b26 Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 18:02:44 +0200
+Subject: Defer mail if the greeting fails temporarily
+
+Any EHLO failure was treated as permanent. A 421 reply or a dropped
+connection bounced the mail right away, without trying the other hosts.
+If the smarthost also rejects the null sender, the bounce is lost along
+with the mail.
+
+Only bounce if the server answers with a 5xx, and defer on everything
+else, as for the other SMTP commands.
+
+Close the connection on failure, since dma now goes on to other hosts
+and retries.
+---
+ net.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/net.c b/net.c
+index e8b79d3..e854532 100644
+--- a/net.c
++++ b/net.c
+@@ -439,6 +439,10 @@ static void parse_auth_line(char* line, struct smtp_auth_mechanisms* auth) {
+ 	}
+ }
+ 
++/*
++ * Returns 0 on success, -1 if the server permanently rejected the greeting
++ * (5xx) and 1 on any other failure, which should be retried later.
++ */
+ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 	send_remote_command(fd, "%s %s", config.features & LMTP ? "LHLO" : "EHLO", hostname());
+ 
+@@ -456,7 +460,7 @@ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 
+ 	// Got an unexpected response
+ 	if (res != 2)
+-		return -1;
++		return res == 5 ? -1 : 1;
+ 
+ 	// Reset all features
+ 	memset(features, 0, sizeof(*features));
+@@ -475,7 +479,7 @@ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 		// above unless we reached the end of the buffer.
+ 		// In that case we will raise an error.
+ 		if (!*p) {
+-			return -1;
++			return 1;
+ 		}
+ 
+ 		// Otherwise p points to the newline character which
+@@ -496,7 +500,7 @@ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 		//    that is already done in read_remote().
+ 		if ((strncmp(line, "250-", 4) != 0) && (strncmp(line, "250 ", 4) != 0)) {
+ 			syslog(LOG_ERR, "Invalid line: %s\n", line);
+-			return -1;
++			return 1;
+ 		}
+ 
+ 		// Skip the prefix
+@@ -590,12 +594,17 @@ deliver_to_host(struct qitem *it, struct mx_hostentry *host)
+ 	}
+ 
+ 	// Say EHLO
+-	if (perform_server_greeting(fd, &features) != 0) {
+-		syslog(LOG_ERR, "Could not perform server greeting at %s [%s]: %s",
+-			host->host, host->addr, neterr);
++	error = perform_server_greeting(fd, &features);
++	if (error < 0) {
++		syslog(LOG_ERR, "remote delivery to %s [%s] failed after greeting: %s",
++		       host->host, host->addr, neterr);
+ 		snprintf(errmsg, sizeof(errmsg), "%s [%s] did not like our greeting:\n%s",
+ 			 host->host, host->addr, neterr);
+-		return -1;
++		goto out;
++	} else if (error > 0) {
++		syslog(LOG_NOTICE, "remote delivery deferred: %s [%s] failed after greeting: %s",
++		       host->host, host->addr, neterr);
++		goto out;
+ 	}
+ 
+ 	/*
+-- 
+2.98.0
+

@@ -1,0 +1,30 @@
+From 2d1e56f8a73948052ef562b26e5c658f6de59275 Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 18:02:44 +0200
+Subject: Detect EOF on unencrypted connections
+
+read_remote() did not check for read() returning 0. If the server
+closed an unencrypted connection, dma kept calling read() in a busy
+loop until the timeout. Fail right away instead, as with TLS.
+---
+ net.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net.c b/net.c
+index e854532..16646a1 100644
+--- a/net.c
++++ b/net.c
+@@ -174,6 +174,10 @@ read_remote(int fd, int extbufsize, char *extbuf)
+ 					strlcpy(neterr, strerror(errno), sizeof(neterr));
+ 					goto error;
+ 				}
++				if (rlen == 0) {
++					strlcpy(neterr, "Connection closed by remote host", sizeof(neterr));
++					goto error;
++				}
+ 			}
+ 			len += rlen;
+ 
+-- 
+2.98.0
+

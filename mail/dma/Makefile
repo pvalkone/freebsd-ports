@@ -1,7 +1,7 @@
 PORTNAME=	dma
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.14
-PORTREVISION=	1
+PORTREVISION=	3
 PORTEPOCH=	1
 CATEGORIES=	mail
 
@@ -25,6 +25,14 @@ MAKE_ENV=	MANDIR=${PREFIX}/share/man/man \
 CFLAGS+=	-DCONF_PATH='\"${PREFIX}/etc/dma\"' -DDMA_GROUP='\"mail\"' \
 		-DDMA_ROOT_USER='\"mailnull\"' -I${OPENSSLINC}
 LDFLAGS+=	-L${OPENSSLLIB}
+
+EXTRA_PATCHES=	${PATCHDIR}/0001-Ignore-SIGPIPE-during-remote-delivery.patch:-p1 \
+		${PATCHDIR}/0002-Clear-config.ssl-after-freeing-it.patch:-p1 \
+		${PATCHDIR}/0003-Include-the-reason-when-the-greeting-fails.patch:-p1 \
+		${PATCHDIR}/0004-Defer-mail-if-the-greeting-fails-temporarily.patch:-p1 \
+		${PATCHDIR}/0005-Detect-EOF-on-unencrypted-connections.patch:-p1 \
+		${PATCHDIR}/0006-Fix-stack-underflow-when-parsing-the-greeting.patch:-p1 \
+		${PATCHDIR}/0007-Fix-a-comment-typo-in-perform_server_greeting.patch:-p1
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 SUB_FILES=	dma_cron pkg-message

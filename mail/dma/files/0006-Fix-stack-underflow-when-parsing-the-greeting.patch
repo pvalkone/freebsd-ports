@@ -1,0 +1,30 @@
+From 7cd98829502bd6dfe9410500dee0b9b4fa1e6d18 Mon Sep 17 00:00:00 2001
+From: Petteri Valkonen <petteri.valkonen@iki.fi>
+Date: Wed, 23 Dec 2026 19:34:34 +0200
+Subject: Fix stack underflow when parsing the greeting
+
+If the server sent an extra bare newline after its reply, the parser
+removed a carriage return that was not there. This wrote a zero byte in
+front of linebuffer.
+---
+ net.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net.c b/net.c
+index 16646a1..399ffdd 100644
+--- a/net.c
++++ b/net.c
+@@ -491,7 +491,9 @@ int perform_server_greeting(int fd, struct smtp_features* features) {
+ 		p++;
+ 
+ 		// Terminte the string (and remove the carriage-return character)
+-		*--line = '\0';
++		if (line > linebuffer)
++			line--;
++		*line = '\0';
+ 		line = linebuffer;
+ 
+ 		// End main loop for empty lines
+-- 
+2.98.0
+
