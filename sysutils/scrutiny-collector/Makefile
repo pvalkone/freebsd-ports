@@ -2,7 +2,7 @@ PORTNAME=	scrutiny
 DISTVERSIONPREFIX=	v
 # Maintenance: after updating DISTVERSION, regenerate files/modules.txt
 # with 'go mod vendor' in a copy of the source.
-DISTVERSION=	1.81.0
+DISTVERSION=	2.1.0
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-collector
 
@@ -27,8 +27,8 @@ GH_TUPLE=	cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpug
 		go-gorm:gorm:v1.31.2:go_gorm_gorm/vendor/gorm.io/gorm \
 		go-viper:mapstructure:v2.5.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
-		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \
-		golang:text:v0.44.0:golang_text/vendor/golang.org/x/text \
+		golang:sys:v0.51.0:golang_sys/vendor/golang.org/x/sys \
+		golang:text:v0.45.0:golang_text/vendor/golang.org/x/text \
 		jaypipes:ghw:v0.27.0:jaypipes_ghw/vendor/github.com/jaypipes/ghw \
 		jaypipes:pcidb:v1.1.1:jaypipes_pcidb/vendor/github.com/jaypipes/pcidb \
 		jinzhu:inflection:v1.0.0:jinzhu_inflection/vendor/github.com/jinzhu/inflection \
@@ -68,8 +68,7 @@ post-extract:
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|/opt/scrutiny/config|${PREFIX}/etc/scrutiny|g' \
-		${WRKSRC}/collector/cmd/collector-metrics/collector-metrics.go \
-		${WRKSRC}/collector/cmd/collector-zfs/collector-zfs.go \
+		${WRKSRC}/collector/pkg/config/default_file.go \
 		${WRKSRC}/example.collector.yaml
 
 post-install:

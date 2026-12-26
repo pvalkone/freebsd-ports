@@ -162,13 +162,10 @@ github.com/goccy/go-yaml/token
 # github.com/golang-jwt/jwt/v5 v5.4.0
 ## explicit; go 1.21
 github.com/golang-jwt/jwt/v5
-# github.com/golang/mock v1.6.0
-## explicit; go 1.11
-github.com/golang/mock/gomock
 # github.com/google/uuid v1.6.0
 ## explicit
 github.com/google/uuid
-# github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
+# github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
 ## explicit; go 1.20
 github.com/gorilla/websocket
 # github.com/influxdata/influxdb-client-go/v2 v2.14.0
@@ -281,7 +278,7 @@ github.com/modern-go/reflect2
 # github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
 ## explicit
 github.com/munnerz/goautoneg
-# github.com/nicholas-fedor/shoutrrr v0.25.1
+# github.com/nicholas-fedor/shoutrrr v0.27.0
 ## explicit; go 1.27
 github.com/nicholas-fedor/shoutrrr
 github.com/nicholas-fedor/shoutrrr/internal/chaticon
@@ -289,11 +286,14 @@ github.com/nicholas-fedor/shoutrrr/internal/failures
 github.com/nicholas-fedor/shoutrrr/internal/httpbody
 github.com/nicholas-fedor/shoutrrr/internal/httpclient
 github.com/nicholas-fedor/shoutrrr/internal/jsonopts
+github.com/nicholas-fedor/shoutrrr/internal/lists
 github.com/nicholas-fedor/shoutrrr/internal/logbridge
 github.com/nicholas-fedor/shoutrrr/internal/logging
 github.com/nicholas-fedor/shoutrrr/internal/meta
+github.com/nicholas-fedor/shoutrrr/internal/msgtext
+github.com/nicholas-fedor/shoutrrr/internal/prompt
 github.com/nicholas-fedor/shoutrrr/internal/redact
-github.com/nicholas-fedor/shoutrrr/internal/sequential
+github.com/nicholas-fedor/shoutrrr/internal/serviceurl
 github.com/nicholas-fedor/shoutrrr/internal/transport
 github.com/nicholas-fedor/shoutrrr/pkg/color
 github.com/nicholas-fedor/shoutrrr/pkg/format
@@ -330,8 +330,6 @@ github.com/nicholas-fedor/shoutrrr/pkg/services/specialized/logger
 github.com/nicholas-fedor/shoutrrr/pkg/services/specialized/notifiarr
 github.com/nicholas-fedor/shoutrrr/pkg/services/standard
 github.com/nicholas-fedor/shoutrrr/pkg/types
-github.com/nicholas-fedor/shoutrrr/pkg/util
-github.com/nicholas-fedor/shoutrrr/pkg/util/generator
 github.com/nicholas-fedor/shoutrrr/pkg/util/jsonclient
 # github.com/oapi-codegen/runtime v1.0.0
 ## explicit; go 1.20
@@ -486,13 +484,16 @@ go.uber.org/automaxprocs
 go.uber.org/automaxprocs/internal/cgroups
 go.uber.org/automaxprocs/internal/runtime
 go.uber.org/automaxprocs/maxprocs
+# go.uber.org/mock v0.6.0
+## explicit; go 1.23.0
+go.uber.org/mock/gomock
 # go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
 # golang.org/x/arch v0.22.0
 ## explicit; go 1.24.0
 golang.org/x/arch/x86/x86asm
-# golang.org/x/crypto v0.60.0
+# golang.org/x/crypto v0.61.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/chacha20
 golang.org/x/crypto/chacha20poly1305
@@ -501,10 +502,10 @@ golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
 golang.org/x/crypto/pbkdf2
 golang.org/x/crypto/sha3
-# golang.org/x/mod v0.43.0
+# golang.org/x/mod v0.44.0
 ## explicit; go 1.26.0
 golang.org/x/mod/semver
-# golang.org/x/net v0.64.0
+# golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/bpf
 golang.org/x/net/http/httpguts
@@ -530,16 +531,16 @@ golang.org/x/oauth2/internal
 ## explicit; go 1.26.0
 golang.org/x/sync/errgroup
 golang.org/x/sync/semaphore
-# golang.org/x/sys v0.50.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/plan9
 golang.org/x/sys/unix
 golang.org/x/sys/windows
-# golang.org/x/term v0.48.0
+# golang.org/x/term v0.49.0
 ## explicit; go 1.26.0
 golang.org/x/term
-# golang.org/x/text v0.44.0
+# golang.org/x/text v0.45.0
 ## explicit; go 1.26.0
 golang.org/x/text/cases
 golang.org/x/text/encoding
@@ -559,24 +560,25 @@ golang.org/x/text/transform
 golang.org/x/text/unicode/bidi
 golang.org/x/text/unicode/norm
 golang.org/x/text/width
-# golang.org/x/tools v0.53.0
+# golang.org/x/tools v0.54.0
 ## explicit; go 1.26.0
 golang.org/x/tools/cmd/stringer
 golang.org/x/tools/go/ast/edge
 golang.org/x/tools/go/ast/inspector
 golang.org/x/tools/go/gcexportdata
 golang.org/x/tools/go/packages
-golang.org/x/tools/go/types/objectpath
 golang.org/x/tools/internal/event
 golang.org/x/tools/internal/event/core
 golang.org/x/tools/internal/event/keys
 golang.org/x/tools/internal/event/label
-golang.org/x/tools/internal/gcimporter
+golang.org/x/tools/internal/exportdata
 golang.org/x/tools/internal/gocommand
+golang.org/x/tools/internal/moreiters
 golang.org/x/tools/internal/moremaps
 golang.org/x/tools/internal/packagesinternal
 golang.org/x/tools/internal/pkgbits
 golang.org/x/tools/internal/stdlib
+golang.org/x/tools/internal/typeparams
 golang.org/x/tools/internal/typesinternal
 golang.org/x/tools/internal/versions
 # google.golang.org/protobuf v1.36.12
