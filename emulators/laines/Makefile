@@ -1,5 +1,5 @@
 PORTNAME=	laines
-PORTVERSION=	20251106
+PORTVERSION=	20261117
 PORTEPOCH=	0
 CATEGORIES=	emulators
 
@@ -14,7 +14,7 @@ USES=		scons sdl
 USE_GITHUB=	yes
 GH_ACCOUNT=	AndreaOrru
 GH_PROJECT=	LaiNES
-GH_TAGNAME=	1f3d126
+GH_TAGNAME=	21350e8
 GH_TUPLE=	brofield:simpleini:03e27b2:simpleini
 USE_SDL=	image2 sdl2 ttf2
 

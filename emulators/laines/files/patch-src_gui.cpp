@@ -1,8 +1,8 @@
---- src/gui.cpp.orig	2016-12-04 19:21:14 UTC
+--- src/gui.cpp.orig	2026-11-17 06:54:44 UTC
 +++ src/gui.cpp
-@@ -72,11 +72,11 @@ void init()
-                                      SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING,
-                                      WIDTH, HEIGHT);
+@@ -158,11 +158,11 @@ void init()
+             SDL_RenderSetLogicalSize(renderer, 0, 0);
+     }
  
 -    font = TTF_OpenFont("res/font.ttf", FONT_SZ);
 +    font = TTF_OpenFont("%%DATADIR%%/font.ttf", FONT_SZ);
