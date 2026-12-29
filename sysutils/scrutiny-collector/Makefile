@@ -2,7 +2,7 @@ PORTNAME=	scrutiny
 DISTVERSIONPREFIX=	v
 # Maintenance: after updating DISTVERSION, regenerate files/modules.txt
 # with 'go mod vendor' in a copy of the source.
-DISTVERSION=	2.1.0
+DISTVERSION=	2.4.1
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-collector
 
@@ -25,7 +25,7 @@ GH_TUPLE=	cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpug
 		fatih:color:v1.19.0:fatih_color/vendor/github.com/fatih/color \
 		fsnotify:fsnotify:v1.10.1:fsnotify_fsnotify/vendor/github.com/fsnotify/fsnotify \
 		go-gorm:gorm:v1.31.2:go_gorm_gorm/vendor/gorm.io/gorm \
-		go-viper:mapstructure:v2.5.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
+		go-viper:mapstructure:v2.6.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
 		golang:sys:v0.51.0:golang_sys/vendor/golang.org/x/sys \
 		golang:text:v0.45.0:golang_text/vendor/golang.org/x/text \

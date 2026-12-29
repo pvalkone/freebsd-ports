@@ -133,7 +133,7 @@ github.com/go-playground/universal-translator
 # github.com/go-playground/validator/v10 v10.30.1
 ## explicit; go 1.24.0
 github.com/go-playground/validator/v10
-# github.com/go-viper/mapstructure/v2 v2.5.0
+# github.com/go-viper/mapstructure/v2 v2.6.0
 ## explicit; go 1.18
 github.com/go-viper/mapstructure/v2
 github.com/go-viper/mapstructure/v2/internal/errors
@@ -278,11 +278,12 @@ github.com/modern-go/reflect2
 # github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
 ## explicit
 github.com/munnerz/goautoneg
-# github.com/nicholas-fedor/shoutrrr v0.27.0
+# github.com/nicholas-fedor/shoutrrr v0.28.0
 ## explicit; go 1.27
 github.com/nicholas-fedor/shoutrrr
 github.com/nicholas-fedor/shoutrrr/internal/chaticon
 github.com/nicholas-fedor/shoutrrr/internal/failures
+github.com/nicholas-fedor/shoutrrr/internal/hcping
 github.com/nicholas-fedor/shoutrrr/internal/httpbody
 github.com/nicholas-fedor/shoutrrr/internal/httpclient
 github.com/nicholas-fedor/shoutrrr/internal/jsonopts
@@ -299,6 +300,7 @@ github.com/nicholas-fedor/shoutrrr/pkg/color
 github.com/nicholas-fedor/shoutrrr/pkg/format
 github.com/nicholas-fedor/shoutrrr/pkg/router
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/discord
+github.com/nicholas-fedor/shoutrrr/pkg/services/chat/fluxer
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/googlechat
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/lark
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/matrix
@@ -312,8 +314,10 @@ github.com/nicholas-fedor/shoutrrr/pkg/services/chat/wecom
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/xmpp
 github.com/nicholas-fedor/shoutrrr/pkg/services/chat/zulip
 github.com/nicholas-fedor/shoutrrr/pkg/services/email/smtp
+github.com/nicholas-fedor/shoutrrr/pkg/services/incident/healthchecks
 github.com/nicholas-fedor/shoutrrr/pkg/services/incident/opsgenie
 github.com/nicholas-fedor/shoutrrr/pkg/services/incident/pagerduty
+github.com/nicholas-fedor/shoutrrr/pkg/services/incident/watchgoose
 github.com/nicholas-fedor/shoutrrr/pkg/services/push/bark
 github.com/nicholas-fedor/shoutrrr/pkg/services/push/gotify
 github.com/nicholas-fedor/shoutrrr/pkg/services/push/homeassistant
@@ -468,6 +472,14 @@ github.com/urfave/cli/v2
 # github.com/xrash/smetrics v0.0.0-20240521201337-686a1a2994c1
 ## explicit; go 1.15
 github.com/xrash/smetrics
+# github.com/yuin/goldmark/v2 v2.2.1
+## explicit; go 1.25
+github.com/yuin/goldmark/v2/ast
+github.com/yuin/goldmark/v2/parser
+github.com/yuin/goldmark/v2/renderer
+github.com/yuin/goldmark/v2/renderer/html
+github.com/yuin/goldmark/v2/text
+github.com/yuin/goldmark/v2/util
 # github.com/yusufpapurcu/wmi v1.2.4
 ## explicit; go 1.16
 github.com/yusufpapurcu/wmi
@@ -493,7 +505,7 @@ go.yaml.in/yaml/v3
 # golang.org/x/arch v0.22.0
 ## explicit; go 1.24.0
 golang.org/x/arch/x86/x86asm
-# golang.org/x/crypto v0.61.0
+# golang.org/x/crypto v0.62.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/chacha20
 golang.org/x/crypto/chacha20poly1305
@@ -508,6 +520,8 @@ golang.org/x/mod/semver
 # golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/bpf
+golang.org/x/net/html
+golang.org/x/net/html/atom
 golang.org/x/net/http/httpguts
 golang.org/x/net/http2
 golang.org/x/net/http2/h2c
