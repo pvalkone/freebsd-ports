@@ -2,7 +2,7 @@ PORTNAME=	scrutiny
 DISTVERSIONPREFIX=	v
 # Maintenance: after updating DISTVERSION, regenerate files/modules.txt
 # with 'go mod vendor' in a copy of the source.
-DISTVERSION=	2.4.1
+DISTVERSION=	2.5.0
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-collector
 
@@ -69,7 +69,8 @@ post-extract:
 post-patch:
 	@${REINPLACE_CMD} -e 's|/opt/scrutiny/config|${PREFIX}/etc/scrutiny|g' \
 		${WRKSRC}/collector/pkg/config/default_file.go \
-		${WRKSRC}/example.collector.yaml
+		${WRKSRC}/example.collector.yaml \
+		${WRKSRC}/pkg/secrets/secrets.go
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/etc/scrutiny
